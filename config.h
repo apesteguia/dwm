@@ -19,16 +19,17 @@ static const int showsystray = 1; /* 0 means no systray */
 static const int showbar = 1;     /* 0 means no bar */
 static const int topbar = 1;      /* 0 means bottom bar */
 static const char *fonts[]
-    = { "Iosevka Nerd Font:size=9:antialias=true:autohint=true" };
+    = { "Hack:size=9:antialias=true:autohint=true" };
 static const char dmenufont[]
-    = "JetBrainsMono Nerd "
-      "Font:size=9:weight=bold:antialias=true:autohint=true";
+    = "HackFont:size=9:weight=bold:antialias=true:autohint=true";
 static const char col_gray1[] = "#1c1c1c";
 static const char col_gray2[] = "#444444";
 static const char col_gray3[] = "#bbbbbb";
 static const char col_gray4[] = "#ffffff";
-static const char col_cyan[] = "#174ea6";
+//static const char col_cyan[] = "#174ea6";
+static const char col_cyan[]        = "#005577";
 static const char *colors[][3] = {
+
     /*               fg         bg         border   */
     [SchemeNorm] = { col_gray3, col_gray1, col_gray2 },
     [SchemeSel] = { col_gray4, col_cyan, col_cyan },
@@ -83,9 +84,9 @@ static char dmenumon[2]
 static const char *dmenucmd[]
     = { "dmenu_run", "-m",  dmenumon,  "-fn", dmenufont, "-nb",
         col_gray1,   "-nf", col_gray3, "-sb", col_cyan,  "-sf",
-        col_gray4,   "-l",  d_lines,   "-c",  NULL };
+        col_gray4,   "-l",  NULL };
 static const char *termcmd[] = { "alacritty", NULL };
-static const char *browser[] = { "brave-browser", NULL };
+static const char *browser[] = { "firefox", NULL };
 static const char *thunar[] = { "thunar", NULL };
 static const char *bup[] = { "brightnessctl", "set", "5%+", NULL };
 static const char *bdown[] = { "brightnessctl", "set", "5%-", NULL };
@@ -93,8 +94,6 @@ static const char *volmute[] = { "amixer", "set", "Master", "toggle", NULL };
 static const char *volup[] = { "amixer", "set", "Master", "5%+", NULL };
 static const char *voldown[] = { "amixer", "set", "Master", "5%-", NULL };
 static const char *apagar[] = { "shutdown", "now", NULL };
-static const char *surf[] = { "surf", "google.com", NULL };
-static const char *slock[] = { "slock", NULL };
 
 static const Key keys[] = {
     /* modifier                     key        function        argument */
@@ -104,8 +103,6 @@ static const Key keys[] = {
     { 0, XF86XK_MonBrightnessDown, spawn, { .v = bdown } },
     { 0, XF86XK_MonBrightnessUp, spawn, { .v = bup } },
 
-    { MODKEY, XK_s, spawn, { .v = slock } },
-    { MODKEY, XK_a, spawn, { .v = surf } },
     { MODKEY | ShiftMask, XK_a, spawn, { .v = apagar } },
     { MODKEY, XK_e, spawn, { .v = thunar } },
     { MODKEY, XK_w, spawn, { .v = browser } },
